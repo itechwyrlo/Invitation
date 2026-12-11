@@ -15,7 +15,7 @@ export function ConfirmationPage({ onRestart }: ConfirmationPageProps) {
         <img className={styles.sticker} src={agreeGif} alt="A happy cat covering its face" />
         <h1>Yay! It's a plan! 🎉</h1>
         <p className={styles.message}>
-          I'm so excited for this — I've missed you so much and I can't wait to see you again! 🥹💕
+          I'm so excited for this — I've missed you so much and I can't wait to see you again! 🥺❤️
         </p>
         <video
           data-testid="jogging-video"

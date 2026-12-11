@@ -1,87 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
 import styles from './BackgroundMusic.module.css'
 
 const VIDEO_ID = 'XRLXkFvIoM0'
-const PLAYER_ELEMENT_ID = 'background-music-player'
-
-interface YTPlayer {
-  playVideo: () => void
-  mute: () => void
-  unMute: () => void
-}
-
-interface YTPlayerOptions {
-  videoId: string
-  playerVars?: Record<string, number | string>
-  events?: {
-    onReady?: (event: { target: YTPlayer }) => void
-  }
-}
-
-declare global {
-  interface Window {
-    onYouTubeIframeAPIReady?: () => void
-    YT?: {
-      Player: new (elementId: string, options: YTPlayerOptions) => YTPlayer
-    }
-  }
-}
 
 export function BackgroundMusic() {
-  const playerRef = useRef<YTPlayer | null>(null)
-  const playerCreatedRef = useRef(false)
   const [muted, setMuted] = useState(true)
 
-  useEffect(() => {
-    if (playerCreatedRef.current) return
-    playerCreatedRef.current = true
-
-    function createPlayer() {
-      playerRef.current = new window.YT!.Player(PLAYER_ELEMENT_ID, {
-        videoId: VIDEO_ID,
-        playerVars: {
-          autoplay: 1,
-          mute: 1,
-          loop: 1,
-          playlist: VIDEO_ID,
-          controls: 0,
-          disablekb: 1,
-        },
-        events: {
-          onReady: (event) => event.target.playVideo(),
-        },
-      })
-    }
-
-    if (window.YT?.Player) {
-      createPlayer()
-    } else {
-      const existing = document.querySelector('script[src="https://www.youtube.com/iframe_api"]')
-      if (!existing) {
-        const tag = document.createElement('script')
-        tag.src = 'https://www.youtube.com/iframe_api'
-        document.body.appendChild(tag)
-      }
-      window.onYouTubeIframeAPIReady = createPlayer
-    }
-  }, [])
+  const src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&mute=${muted ? 1 : 0}&loop=1&playlist=${VIDEO_ID}&controls=0&disablekb=1&playsinline=1`
 
   function toggleMute(event: React.MouseEvent) {
     event.stopPropagation()
-    if (muted) {
-      playerRef.current?.unMute()
-      playerRef.current?.playVideo()
-      setMuted(false)
-    } else {
-      playerRef.current?.mute()
-      setMuted(true)
-    }
+    setMuted((m) => !m)
   }
 
   return (
     <>
-      <div id={PLAYER_ELEMENT_ID} className={styles.hidden} />
+      <iframe
+        className={styles.hidden}
+        src={src}
+        title="Background music"
+        allow="autoplay; encrypted-media"
+      />
       <button
         type="button"
         className={styles.toggle}

@@ -9,7 +9,6 @@ interface InvitationCardProps {
 }
 
 export function InvitationCard({ onAccept }: InvitationCardProps) {
-  const [showMore, setShowMore] = useState(false)
   const [declined, setDeclined] = useState(false)
 
   if (declined) {
@@ -61,31 +60,12 @@ export function InvitationCard({ onAccept }: InvitationCardProps) {
         </button>
         <button
           type="button"
-          className={`${styles.button} ${styles.secondary}`}
-          onClick={() => setShowMore(true)}
-        >
-          Hmm, tell me more 👀
-        </button>
-        <button
-          type="button"
           className={`${styles.button} ${styles.decline}`}
           onClick={() => setDeclined(true)}
         >
           No 🥺
         </button>
       </div>
-      {showMore && (
-        <motion.p
-          className={styles.extraMessage}
-          data-testid="extra-message"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          transition={{ duration: 0.3 }}
-        >
-          Okay okay, here's the full pitch: a little fresh air, a little chatting, and
-          maybe something tasty afterward. No pressure — just you, me, and good vibes. 😊
-        </motion.p>
-      )}
     </motion.div>
   )
 }

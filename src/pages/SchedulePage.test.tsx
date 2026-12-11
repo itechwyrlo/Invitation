@@ -3,15 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { SchedulePage } from './SchedulePage'
 import type { ScheduleData } from '../types/invitation'
 
-const empty: ScheduleData = { time: null, activities: [] }
+const empty: ScheduleData = { time: null, activities: ['jogging'] }
 
-test('Continue is disabled until a time and an activity are chosen', async () => {
+test('Continue is disabled until a time is chosen', async () => {
   const onContinue = vi.fn()
   render(<SchedulePage initialData={empty} onContinue={onContinue} onBack={() => {}} />)
   const continueBtn = screen.getByRole('button', { name: /continue/i })
-  expect(continueBtn).toBeDisabled()
-
-  await userEvent.click(screen.getByRole('button', { name: /jogging/i }))
   expect(continueBtn).toBeDisabled()
 
   await userEvent.click(screen.getByRole('button', { name: /^5:00 pm$/i }))
@@ -31,27 +28,15 @@ test('there is no date picker since the plan is always for today', () => {
   expect(screen.queryByLabelText(/date/i)).not.toBeInTheDocument()
 })
 
-test('deselecting the only chosen activity disables Continue again', async () => {
+test('jogging is not a selectable option', () => {
   render(<SchedulePage initialData={empty} onContinue={() => {}} onBack={() => {}} />)
-  const jog = screen.getByRole('button', { name: /jogging/i })
-  await userEvent.click(jog)
-  await userEvent.click(screen.getByRole('button', { name: /^5:00 pm$/i }))
-  expect(screen.getByRole('button', { name: /continue/i })).toBeEnabled()
-
-  await userEvent.click(jog) // deselect
-  expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled()
+  expect(screen.getByText('Jogging us later? 🏃')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /jogging|walking|coffee|hang out/i })).not.toBeInTheDocument()
 })
 
-test('jogging is the only activity offered', () => {
+test('shows a photo of us alongside the jogging plan', () => {
   render(<SchedulePage initialData={empty} onContinue={() => {}} onBack={() => {}} />)
-  expect(screen.getByRole('button', { name: /jogging/i })).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: /walking|coffee|hang out/i })).not.toBeInTheDocument()
-})
-
-test('the Jogging card shows the personal photo thumbnail', () => {
-  render(<SchedulePage initialData={empty} onContinue={() => {}} onBack={() => {}} />)
-  const joggingCard = screen.getByRole('button', { name: /jogging/i })
-  expect(within(joggingCard).getByAltText(/jogging memory/i)).toBeInTheDocument()
+  expect(within(screen.getByTestId('activity-plan')).getByAltText(/photo of us/i)).toBeInTheDocument()
 })
 
 test('there is no "anything else" message field', () => {
@@ -59,10 +44,9 @@ test('there is no "anything else" message field', () => {
   expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
 })
 
-test('submitting calls onContinue with the selected data', async () => {
+test('submitting calls onContinue with the selected time', async () => {
   const onContinue = vi.fn()
   render(<SchedulePage initialData={empty} onContinue={onContinue} onBack={() => {}} />)
-  await userEvent.click(screen.getByRole('button', { name: /jogging/i }))
   await userEvent.click(screen.getByRole('button', { name: /^5:00 pm$/i }))
   await userEvent.click(screen.getByRole('button', { name: /continue/i }))
   expect(onContinue).toHaveBeenCalledWith(

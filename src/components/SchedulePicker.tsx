@@ -1,5 +1,5 @@
-import { ACTIVITIES, type ScheduleData } from '../types/invitation'
-import { ActivityCard } from './ActivityCard'
+import type { ScheduleData } from '../types/invitation'
+import joggingPhoto from '../assets/jogging.jpg'
 import styles from './SchedulePicker.module.css'
 
 const SUGGESTED_TIMES: { label: string; value: string }[] = [
@@ -13,16 +13,9 @@ interface SchedulePickerProps {
 }
 
 export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
-  function toggleActivity(id: ScheduleData['activities'][number]) {
-    const activities = value.activities.includes(id)
-      ? value.activities.filter((a) => a !== id)
-      : [...value.activities, id]
-    onChange({ ...value, activities })
-  }
-
   return (
     <div>
-      <div className={styles.section}>
+      <div className={styles.timeSection}>
         <span className={styles.label}>Today, what time? 🕒</span>
         <div className={styles.chips}>
           {SUGGESTED_TIMES.map((slot) => (
@@ -39,15 +32,8 @@ export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
         </div>
       </div>
       <div className={styles.section}>
-        <div className={styles.activityGrid}>
-          {ACTIVITIES.map((activity) => (
-            <ActivityCard
-              key={activity.id}
-              activity={activity}
-              selected={value.activities.includes(activity.id)}
-              onToggle={() => toggleActivity(activity.id)}
-            />
-          ))}
+        <div className={styles.activityConfirm} data-testid="activity-plan">
+          <img className={styles.photo} src={joggingPhoto} alt="A photo of us" />
         </div>
       </div>
     </div>

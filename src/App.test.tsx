@@ -26,7 +26,6 @@ test('"Change schedule" from review preserves previously entered data', async ()
   await userEvent.click(screen.getByRole('button', { name: /change schedule/i }))
 
   expect(screen.getByRole('button', { name: /^6:00 pm$/i })).toHaveAttribute('aria-pressed', 'true')
-  expect(screen.getByRole('button', { name: /jogging/i })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('"Back" from the schedule screen preserves previously entered data', async () => {
@@ -37,7 +36,6 @@ test('"Back" from the schedule screen preserves previously entered data', async 
   await userEvent.click(screen.getByRole('button', { name: /yes! let's go/i }))
 
   expect(screen.getByRole('button', { name: /^6:00 pm$/i })).toHaveAttribute('aria-pressed', 'true')
-  expect(screen.getByRole('button', { name: /jogging/i })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('restart fully resets schedule data, not just the step', async () => {

@@ -11,7 +11,7 @@ interface SchedulePageProps {
 
 export function SchedulePage({ initialData, onContinue, onBack }: SchedulePageProps) {
   const [data, setData] = useState<ScheduleData>(initialData)
-  const isValid = Boolean(data.time) && data.activities.length > 0
+  const isValid = Boolean(data.time)
 
   return (
     <div className={styles.page}>

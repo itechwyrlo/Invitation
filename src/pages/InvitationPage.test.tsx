@@ -8,12 +8,9 @@ test('renders the exact headline and supporting message', () => {
   expect(screen.getByText(/maybe we could go jogging together/i)).toBeInTheDocument()
 })
 
-test('"tell me more" reveals the playful extra message without calling onAccept', async () => {
-  const onAccept = vi.fn()
-  render(<InvitationPage onAccept={onAccept} />)
-  await userEvent.click(screen.getByRole('button', { name: /tell me more/i }))
-  expect(screen.getByTestId('extra-message')).toBeInTheDocument()
-  expect(onAccept).not.toHaveBeenCalled()
+test('there is no "tell me more" button', () => {
+  render(<InvitationPage onAccept={() => {}} />)
+  expect(screen.queryByRole('button', { name: /tell me more/i })).not.toBeInTheDocument()
 })
 
 test('clicking "YES" calls onAccept', async () => {

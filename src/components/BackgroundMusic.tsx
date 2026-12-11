@@ -11,11 +11,16 @@ export function BackgroundMusic() {
     const video = videoRef.current
     if (!video) return
 
-    video.play()?.catch(() => {
-      video.muted = true
-      setMuted(true)
-      video.play()?.catch(() => {})
-    })
+    function startPlaying() {
+      video!.play()?.catch(() => {})
+    }
+
+    if (document.readyState === 'complete') {
+      startPlaying()
+    } else {
+      window.addEventListener('load', startPlaying)
+      return () => window.removeEventListener('load', startPlaying)
+    }
   }, [])
 
   function toggleMute(event: React.MouseEvent) {

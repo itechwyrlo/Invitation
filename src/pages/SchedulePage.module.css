@@ -1,0 +1,54 @@
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.card {
+  max-width: 520px;
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 20px 40px rgba(217, 76, 134, 0.18);
+}
+
+.heading {
+  text-align: center;
+  margin-top: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  gap: 12px;
+}
+
+.backButton {
+  background: transparent;
+  border: none;
+  color: var(--color-primary-deep);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.continueButton {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  cursor: pointer;
+}
+
+.continueButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

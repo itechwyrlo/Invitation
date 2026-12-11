@@ -19,13 +19,13 @@ test('renders a hidden player mount point', () => {
   expect(document.getElementById('background-music-player')).toBeInTheDocument()
 })
 
-test('attempts to play unmuted by default, with a button offering to mute', () => {
+test('starts muted (so autoplay actually runs), with a button offering to unmute', () => {
   render(<BackgroundMusic />)
-  expect(screen.getByRole('button', { name: /^mute music$/i })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: /unmute music/i })).toBeInTheDocument()
 })
 
 test('toggling the button flips the accessible label without crashing before the player loads', async () => {
   render(<BackgroundMusic />)
-  await userEvent.click(screen.getByRole('button', { name: /^mute music$/i }))
-  expect(screen.getByRole('button', { name: /unmute music/i })).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: /unmute music/i }))
+  expect(screen.getByRole('button', { name: /^mute music$/i })).toBeInTheDocument()
 })

@@ -31,7 +31,7 @@ declare global {
 export function BackgroundMusic() {
   const playerRef = useRef<YTPlayer | null>(null)
   const playerCreatedRef = useRef(false)
-  const [muted, setMuted] = useState(false)
+  const [muted, setMuted] = useState(true)
 
   useEffect(() => {
     if (playerCreatedRef.current) return
@@ -42,7 +42,7 @@ export function BackgroundMusic() {
         videoId: VIDEO_ID,
         playerVars: {
           autoplay: 1,
-          mute: 0,
+          mute: 1,
           loop: 1,
           playlist: VIDEO_ID,
           controls: 0,

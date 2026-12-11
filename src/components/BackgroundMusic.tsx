@@ -12,7 +12,11 @@ export function BackgroundMusic() {
     if (!video) return
 
     function startPlaying() {
-      video!.play()?.catch(() => {})
+      video!.play()?.catch(() => {
+        video!.muted = true
+        setMuted(true)
+        video!.play()?.catch(() => {})
+      })
     }
 
     if (document.readyState === 'complete') {

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { BackgroundMusic } from './BackgroundMusic'
 
 afterEach(() => {
@@ -33,4 +33,21 @@ test('waits for the page load event before playing, if resources are still loadi
 
   window.dispatchEvent(new Event('load'))
   expect(play).toHaveBeenCalledTimes(1)
+})
+
+test('falls back to muted playback when the browser blocks unmuted autoplay, so it actually plays', async () => {
+  Object.defineProperty(document, 'readyState', { value: 'complete', configurable: true })
+  const play = vi
+    .spyOn(HTMLMediaElement.prototype, 'play')
+    .mockRejectedValueOnce(new Error('NotAllowedError'))
+    .mockResolvedValue()
+
+  render(<BackgroundMusic />)
+
+  await waitFor(() => {
+    expect(screen.getByRole('button', { name: /unmute music/i })).toBeInTheDocument()
+  })
+  const media = screen.getByTestId('background-music') as HTMLVideoElement
+  expect(media.muted).toBe(true)
+  expect(play).toHaveBeenCalledTimes(2)
 })

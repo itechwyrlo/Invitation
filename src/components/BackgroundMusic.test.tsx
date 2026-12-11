@@ -2,27 +2,31 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { BackgroundMusic } from './BackgroundMusic'
 
-test('renders an iframe that autoplays muted, with a button offering to unmute', () => {
+test('renders the local music asset, autoplaying muted, with a button offering to unmute', () => {
   render(<BackgroundMusic />)
-  const iframe = screen.getByTitle('Background music')
-  expect(iframe).toHaveAttribute('src', expect.stringContaining('autoplay=1'))
-  expect(iframe).toHaveAttribute('src', expect.stringContaining('mute=1'))
+  const media = screen.getByTestId('background-music') as HTMLVideoElement
+
+  expect(media.autoplay).toBe(true)
+  expect(media.loop).toBe(true)
+  expect(media.muted).toBe(true)
   expect(screen.getByRole('button', { name: /unmute music/i })).toBeInTheDocument()
 })
 
-test('toggling the button unmutes the embed and flips the accessible label', async () => {
+test('toggling the button unmutes the media and flips the accessible label', async () => {
   render(<BackgroundMusic />)
   await userEvent.click(screen.getByRole('button', { name: /unmute music/i }))
 
-  expect(screen.getByTitle('Background music')).toHaveAttribute('src', expect.stringContaining('mute=0'))
+  const media = screen.getByTestId('background-music') as HTMLVideoElement
+  expect(media.muted).toBe(false)
   expect(screen.getByRole('button', { name: /^mute music$/i })).toBeInTheDocument()
 })
 
-test('toggling the button a second time mutes the embed again', async () => {
+test('toggling the button a second time mutes the media again', async () => {
   render(<BackgroundMusic />)
   await userEvent.click(screen.getByRole('button', { name: /unmute music/i }))
   await userEvent.click(screen.getByRole('button', { name: /^mute music$/i }))
 
-  expect(screen.getByTitle('Background music')).toHaveAttribute('src', expect.stringContaining('mute=1'))
+  const media = screen.getByTestId('background-music') as HTMLVideoElement
+  expect(media.muted).toBe(true)
   expect(screen.getByRole('button', { name: /unmute music/i })).toBeInTheDocument()
 })

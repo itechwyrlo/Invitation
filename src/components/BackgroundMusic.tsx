@@ -1,26 +1,35 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
+import musicSrc from '../assets/Simpleng Tulad Mo - Daniel Padilla.mp4'
 import styles from './BackgroundMusic.module.css'
 
-const VIDEO_ID = 'XRLXkFvIoM0'
-
 export function BackgroundMusic() {
+  const videoRef = useRef<HTMLVideoElement>(null)
   const [muted, setMuted] = useState(true)
 
-  const src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&mute=${muted ? 1 : 0}&loop=1&playlist=${VIDEO_ID}&controls=0&disablekb=1&playsinline=1`
+  useEffect(() => {
+    videoRef.current?.play()?.catch(() => {})
+  }, [])
 
   function toggleMute(event: React.MouseEvent) {
     event.stopPropagation()
-    setMuted((m) => !m)
+    const video = videoRef.current
+    if (!video) return
+    video.muted = !video.muted
+    setMuted(video.muted)
   }
 
   return (
     <>
-      <iframe
+      <video
+        ref={videoRef}
+        data-testid="background-music"
         className={styles.hidden}
-        src={src}
-        title="Background music"
-        allow="autoplay; encrypted-media"
+        src={musicSrc}
+        autoPlay
+        loop
+        muted
+        playsInline
       />
       <button
         type="button"

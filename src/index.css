@@ -1,0 +1,23 @@
+:root {
+  --color-bg-start: #ffd6e8;
+  --color-bg-end: #ffe8f3;
+  --color-primary: #f2729d;
+  --color-primary-deep: #d94c86;
+  --color-surface: #fff8f0;
+  --color-text: #4a2c3a;
+  --color-accent-yellow: #ffd54f;
+
+  color: var(--color-text);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
+  color: var(--color-text);
+}
+
+#root {
+  min-height: 100svh;
+}

@@ -5,7 +5,7 @@ import styles from './BackgroundMusic.module.css'
 
 export function BackgroundMusic() {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [muted, setMuted] = useState(true)
+  const [muted, setMuted] = useState(false)
 
   useEffect(() => {
     videoRef.current?.play()?.catch(() => {})
@@ -28,7 +28,6 @@ export function BackgroundMusic() {
         src={musicSrc}
         autoPlay
         loop
-        muted
         playsInline
       />
       <button

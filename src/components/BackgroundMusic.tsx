@@ -4,13 +4,11 @@ import styles from './BackgroundMusic.module.css'
 
 const VIDEO_ID = 'XRLXkFvIoM0'
 const PLAYER_ELEMENT_ID = 'background-music-player'
-const PLAYING_STATE = 1
 
 interface YTPlayer {
   playVideo: () => void
   mute: () => void
   unMute: () => void
-  getPlayerState: () => number
 }
 
 interface YTPlayerOptions {
@@ -51,18 +49,7 @@ export function BackgroundMusic() {
           disablekb: 1,
         },
         events: {
-          onReady: (event) => {
-            event.target.playVideo()
-            // Browsers that block unmuted autoplay leave playback paused;
-            // fall back to a muted autoplay so something always starts.
-            setTimeout(() => {
-              if (event.target.getPlayerState() !== PLAYING_STATE) {
-                event.target.mute()
-                event.target.playVideo()
-                setMuted(true)
-              }
-            }, 600)
-          },
+          onReady: (event) => event.target.playVideo(),
         },
       })
     }

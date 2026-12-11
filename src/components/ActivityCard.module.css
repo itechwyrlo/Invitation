@@ -33,3 +33,16 @@
   object-fit: cover;
   border: 2px solid var(--color-accent-yellow);
 }
+
+@media (max-width: 480px) {
+  .card {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+
+  .thumbnail {
+    width: 22px;
+    height: 22px;
+  }
+}

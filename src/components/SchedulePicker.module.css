@@ -46,6 +46,12 @@
   gap: 10px;
 }
 
+@media (max-width: 480px) {
+  .activityGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .textarea {
   width: 100%;
   min-height: 80px;

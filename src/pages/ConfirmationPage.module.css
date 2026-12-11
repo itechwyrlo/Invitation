@@ -57,3 +57,18 @@
   color: var(--color-primary-deep);
   border: 2px solid var(--color-primary);
 }
+
+@media (max-width: 480px) {
+  .page {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .video {
+    max-width: 160px;
+  }
+}

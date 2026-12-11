@@ -7,3 +7,9 @@
   justify-content: center;
   padding: 24px;
 }
+
+@media (max-width: 480px) {
+  .page {
+    padding: 12px;
+  }
+}

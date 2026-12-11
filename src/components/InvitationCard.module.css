@@ -64,3 +64,18 @@
   font-size: 0.95rem;
   color: var(--color-text);
 }
+
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .heading {
+    font-size: 1.3rem;
+  }
+
+  .message {
+    font-size: 0.95rem;
+  }
+}

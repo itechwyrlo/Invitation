@@ -6,7 +6,6 @@ import type { ScheduleData } from '../types/invitation'
 const filled: ScheduleData = {
   time: '15:00',
   activities: ['jogging'],
-  message: '',
 }
 
 test('buildShareText includes today, the time, and activities', () => {

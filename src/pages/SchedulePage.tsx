@@ -16,7 +16,7 @@ export function SchedulePage({ initialData, onContinue, onBack }: SchedulePagePr
   return (
     <div className={styles.page}>
       <div className={styles.card}>
-        <h1 className={styles.heading}>Okay, let's make it happen! ✨</h1>
+        <h1 className={styles.heading}>Jogging us later? 🏃</h1>
         <SchedulePicker value={data} onChange={setData} />
         <div className={styles.actions}>
           <button type="button" className={styles.backButton} onClick={() => onBack(data)}>

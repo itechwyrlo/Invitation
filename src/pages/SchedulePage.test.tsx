@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { SchedulePage } from './SchedulePage'
 import type { ScheduleData } from '../types/invitation'
 
-const empty: ScheduleData = { time: null, activities: [], message: '' }
+const empty: ScheduleData = { time: null, activities: [] }
 
 test('Continue is disabled until a time and an activity are chosen', async () => {
   const onContinue = vi.fn()
@@ -42,20 +42,21 @@ test('deselecting the only chosen activity disables Continue again', async () =>
   expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled()
 })
 
-test('multiple activities can be selected at once', async () => {
+test('jogging is the only activity offered', () => {
   render(<SchedulePage initialData={empty} onContinue={() => {}} onBack={() => {}} />)
-  await userEvent.click(screen.getByRole('button', { name: /jogging/i }))
-  await userEvent.click(screen.getByRole('button', { name: /coffee afterward/i }))
-  expect(screen.getByRole('button', { name: /jogging/i })).toHaveAttribute('aria-pressed', 'true')
-  expect(screen.getByRole('button', { name: /coffee afterward/i })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('button', { name: /jogging/i })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /walking|coffee|hang out/i })).not.toBeInTheDocument()
 })
 
-test('the Jogging card shows the personal photo thumbnail, others do not', () => {
+test('the Jogging card shows the personal photo thumbnail', () => {
   render(<SchedulePage initialData={empty} onContinue={() => {}} onBack={() => {}} />)
   const joggingCard = screen.getByRole('button', { name: /jogging/i })
   expect(within(joggingCard).getByAltText(/jogging memory/i)).toBeInTheDocument()
-  const walkingCard = screen.getByRole('button', { name: /walking/i })
-  expect(within(walkingCard).queryByRole('img')).not.toBeInTheDocument()
+})
+
+test('there is no "anything else" message field', () => {
+  render(<SchedulePage initialData={empty} onContinue={() => {}} onBack={() => {}} />)
+  expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
 })
 
 test('submitting calls onContinue with the selected data', async () => {

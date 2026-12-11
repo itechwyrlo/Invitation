@@ -1,4 +1,4 @@
-export type ActivityId = 'jogging' | 'walking' | 'coffee' | 'food' | 'hangout'
+export type ActivityId = 'jogging'
 
 export interface Activity {
   id: ActivityId
@@ -9,15 +9,8 @@ export interface Activity {
 export interface ScheduleData {
   time: string | null
   activities: ActivityId[]
-  message: string
 }
 
 export type InvitationStep = 'invite' | 'schedule' | 'review' | 'confirmation'
 
-export const ACTIVITIES: Activity[] = [
-  { id: 'jogging', label: 'Jogging', emoji: '🏃' },
-  { id: 'walking', label: 'Walking', emoji: '🚶' },
-  { id: 'coffee', label: 'Coffee afterward', emoji: '☕' },
-  { id: 'food', label: 'Grab something to eat', emoji: '🍜' },
-  { id: 'hangout', label: 'Just hang out', emoji: '🌿' },
-]
+export const ACTIVITIES: Activity[] = [{ id: 'jogging', label: 'Jogging', emoji: '🏃' }]

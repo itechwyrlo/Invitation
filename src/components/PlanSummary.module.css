@@ -24,11 +24,3 @@
   padding: 6px 14px;
   font-weight: 600;
 }
-
-.message {
-  margin-top: 16px;
-  padding: 14px;
-  border-radius: 16px;
-  background: rgba(255, 213, 79, 0.2);
-  font-style: italic;
-}

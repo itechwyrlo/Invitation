@@ -13,7 +13,6 @@ export function buildShareText(data: ScheduleData): string {
     const activity = ACTIVITIES.find((a) => a.id === id)
     if (activity) lines.push(`${activity.emoji} ${activity.label}`)
   }
-  if (data.message) lines.push(data.message)
   return lines.join('\n')
 }
 

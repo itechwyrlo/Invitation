@@ -29,7 +29,6 @@ export function PlanSummary({ data }: PlanSummaryProps) {
           )
         })}
       </div>
-      {data.message && <p className={styles.message}>{data.message}</p>}
     </div>
   )
 }

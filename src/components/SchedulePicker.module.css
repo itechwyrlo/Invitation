@@ -33,25 +33,5 @@
 }
 
 .activityGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.textarea {
-  width: 100%;
-  min-height: 80px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 2px solid var(--color-primary);
-  font-size: 1rem;
-  font-family: inherit;
-  box-sizing: border-box;
-  resize: vertical;
-}
-
-@media (min-width: 481px) {
-  .activityGrid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  }
+  display: flex;
 }

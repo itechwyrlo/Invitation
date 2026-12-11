@@ -59,5 +59,5 @@ test('declining the invitation can still lead back to agreeing and scheduling', 
   expect(screen.getByText(/aww, okay/i)).toBeInTheDocument()
 
   await userEvent.click(screen.getByRole('button', { name: /wait, let's go/i }))
-  expect(screen.getByText("Okay, let's make it happen! ✨")).toBeInTheDocument()
+  expect(screen.getByText('Jogging us later? 🏃')).toBeInTheDocument()
 })

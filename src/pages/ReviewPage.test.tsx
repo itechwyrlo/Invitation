@@ -5,17 +5,14 @@ import type { ScheduleData } from '../types/invitation'
 
 const filled: ScheduleData = {
   time: '15:00',
-  activities: ['jogging', 'coffee'],
-  message: 'Bring snacks!',
+  activities: ['jogging'],
 }
 
-test('renders today, the time, activity labels, and message', () => {
+test('renders today, the time, and the activity label', () => {
   render(<ReviewPage data={filled} onConfirm={() => {}} onChangeSchedule={() => {}} />)
   expect(screen.getByText('Today')).toBeInTheDocument()
   expect(screen.getByText('3:00 PM')).toBeInTheDocument()
   expect(screen.getByText(/jogging/i)).toBeInTheDocument()
-  expect(screen.getByText(/coffee afterward/i)).toBeInTheDocument()
-  expect(screen.getByText('Bring snacks!')).toBeInTheDocument()
 })
 
 test('"Looks good!" calls onConfirm', async () => {

@@ -39,7 +39,6 @@ export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
         </div>
       </div>
       <div className={styles.section}>
-        <span className={styles.label}>Jogging it is! Want to add anything else? 😊</span>
         <div className={styles.activityGrid}>
           {ACTIVITIES.map((activity) => (
             <ActivityCard
@@ -50,17 +49,6 @@ export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
             />
           ))}
         </div>
-      </div>
-      <div className={styles.section}>
-        <label className={styles.label} htmlFor="extra-message">
-          Anything else I should know? 😊
-        </label>
-        <textarea
-          id="extra-message"
-          className={styles.textarea}
-          value={value.message}
-          onChange={(e) => onChange({ ...value, message: e.target.value })}
-        />
       </div>
     </div>
   )

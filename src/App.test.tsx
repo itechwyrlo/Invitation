@@ -2,6 +2,14 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 
+beforeEach(() => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }))
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
 test('full flow: accept, schedule, review, confirm, then restart resets state', async () => {
   render(<App />)
   await userEvent.click(screen.getByRole('button', { name: /yes! let's go/i }))
@@ -49,6 +57,19 @@ test('restart fully resets schedule data, not just the step', async () => {
   await userEvent.click(screen.getByRole('button', { name: /yes! let's go/i }))
   expect(screen.getByRole('button', { name: /^6:00 pm$/i })).toHaveAttribute('aria-pressed', 'false')
   expect(screen.getByRole('button', { name: /continue/i })).toBeDisabled()
+})
+
+test('confirming "Looks good!" sends a time-selected notification', async () => {
+  render(<App />)
+  await userEvent.click(screen.getByRole('button', { name: /yes! let's go/i }))
+  await userEvent.click(screen.getByRole('button', { name: /^6:00 pm$/i }))
+  await userEvent.click(screen.getByRole('button', { name: /continue/i }))
+  await userEvent.click(screen.getByRole('button', { name: /looks good/i }))
+
+  expect(fetch).toHaveBeenCalledTimes(1)
+  const [, options] = (fetch as ReturnType<typeof vi.fn>).mock.calls[0]
+  const body = JSON.parse(options.body)
+  expect(body.message).toContain('6:00 PM')
 })
 
 test('declining the invitation can still lead back to agreeing and scheduling', async () => {

@@ -7,6 +7,7 @@ import { InvitationPage } from './pages/InvitationPage'
 import { SchedulePage } from './pages/SchedulePage'
 import { ReviewPage } from './pages/ReviewPage'
 import { ConfirmationPage } from './pages/ConfirmationPage'
+import { notifyTimeSelected } from './utils/notify'
 
 const EMPTY_SCHEDULE: ScheduleData = { time: null, activities: ['jogging'] }
 
@@ -36,7 +37,10 @@ function App() {
       {step === 'review' && (
         <ReviewPage
           data={scheduleData}
-          onConfirm={() => setStep('confirmation')}
+          onConfirm={() => {
+            notifyTimeSelected(scheduleData)
+            setStep('confirmation')
+          }}
           onChangeSchedule={() => setStep('schedule')}
         />
       )}

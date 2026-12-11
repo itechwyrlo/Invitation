@@ -1,0 +1,66 @@
+.card {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  width: 100%;
+  padding: 32px 28px;
+  background: var(--color-surface);
+  border-radius: 28px;
+  box-shadow: 0 20px 40px rgba(217, 76, 134, 0.18);
+  text-align: center;
+}
+
+.heading {
+  font-size: 1.6rem;
+  margin: 8px 0 12px;
+  color: var(--color-text);
+}
+
+.message {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0 0 24px;
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  background: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow: 0 8px 20px rgba(242, 114, 157, 0.4);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-primary-deep);
+  border: 2px solid var(--color-primary);
+}
+
+.extraMessage {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 213, 79, 0.2);
+  font-size: 0.95rem;
+  color: var(--color-text);
+}

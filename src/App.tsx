@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { InvitationStep, ScheduleData } from './types/invitation'
 import { FloatingHearts } from './components/FloatingHearts'
+import { BackgroundMusic } from './components/BackgroundMusic'
 import { ProgressIndicator } from './components/ProgressIndicator'
 import { InvitationPage } from './pages/InvitationPage'
 import { SchedulePage } from './pages/SchedulePage'
@@ -16,6 +17,7 @@ function App() {
   return (
     <>
       <FloatingHearts />
+      <BackgroundMusic />
       {step !== 'invite' && <ProgressIndicator currentStep={step} />}
       {step === 'invite' && <InvitationPage onAccept={() => setStep('schedule')} />}
       {step === 'schedule' && (

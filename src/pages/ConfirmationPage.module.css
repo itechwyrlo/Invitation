@@ -5,17 +5,25 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: 12px;
 }
 
 .card {
   max-width: 440px;
   width: 100%;
   background: var(--color-surface);
-  border-radius: 28px;
-  padding: 28px;
+  border-radius: 20px;
+  padding: 20px 16px;
   box-shadow: 0 20px 40px rgba(217, 76, 134, 0.18);
   text-align: center;
+}
+
+.sticker {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 0 auto 8px;
+  display: block;
 }
 
 .message {
@@ -25,7 +33,7 @@
 
 .video {
   width: 100%;
-  max-width: 220px;
+  max-width: 160px;
   border-radius: 20px;
   margin: 0 auto 20px;
   display: block;
@@ -45,6 +53,7 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+  font-family: var(--font-heading);
 }
 
 .primary {
@@ -66,17 +75,22 @@
   white-space: pre-line;
 }
 
-@media (max-width: 480px) {
+@media (min-width: 481px) {
   .page {
-    padding: 12px;
+    padding: 24px;
   }
 
   .card {
-    padding: 20px 16px;
-    border-radius: 20px;
+    padding: 28px;
+    border-radius: 28px;
+  }
+
+  .sticker {
+    width: 120px;
+    height: 120px;
   }
 
   .video {
-    max-width: 160px;
+    max-width: 220px;
   }
 }

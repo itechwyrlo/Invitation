@@ -5,15 +5,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: 12px;
 }
 
 .card {
   max-width: 460px;
   width: 100%;
   background: var(--color-surface);
-  border-radius: 28px;
-  padding: 28px;
+  border-radius: 20px;
+  padding: 20px 16px;
   box-shadow: 0 20px 40px rgba(217, 76, 134, 0.18);
 }
 
@@ -31,6 +31,7 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+  font-family: var(--font-heading);
 }
 
 .primary {
@@ -44,13 +45,13 @@
   border: 2px solid var(--color-primary);
 }
 
-@media (max-width: 480px) {
+@media (min-width: 481px) {
   .page {
-    padding: 12px;
+    padding: 24px;
   }
 
   .card {
-    padding: 20px 16px;
-    border-radius: 20px;
+    padding: 28px;
+    border-radius: 28px;
   }
 }

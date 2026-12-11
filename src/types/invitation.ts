@@ -7,7 +7,6 @@ export interface Activity {
 }
 
 export interface ScheduleData {
-  date: Date | null
   time: string | null
   activities: ActivityId[]
   message: string

@@ -4,27 +4,28 @@
   min-height: 100svh;
   display: flex;
   justify-content: center;
-  padding: 40px 24px;
+  padding: 16px 12px;
 }
 
 .card {
   max-width: 520px;
   width: 100%;
   background: var(--color-surface);
-  border-radius: 28px;
-  padding: 28px;
+  border-radius: 20px;
+  padding: 20px 16px;
   box-shadow: 0 20px 40px rgba(217, 76, 134, 0.18);
 }
 
 .heading {
   text-align: center;
   margin-top: 0;
+  font-size: 1.2rem;
 }
 
 .actions {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column-reverse;
+  align-items: stretch;
   margin-top: 24px;
   gap: 12px;
 }
@@ -46,6 +47,7 @@
   background: var(--color-primary);
   color: var(--color-surface);
   cursor: pointer;
+  width: 100%;
 }
 
 .continueButton:disabled {
@@ -53,26 +55,27 @@
   cursor: not-allowed;
 }
 
-@media (max-width: 480px) {
+@media (min-width: 481px) {
   .page {
-    padding: 16px 12px;
+    padding: 40px 24px;
   }
 
   .card {
-    padding: 20px 16px;
-    border-radius: 20px;
+    padding: 28px;
+    border-radius: 28px;
   }
 
   .heading {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
   }
 
   .actions {
-    flex-direction: column-reverse;
-    align-items: stretch;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 
   .continueButton {
-    width: 100%;
+    width: auto;
   }
 }

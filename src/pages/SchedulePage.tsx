@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { ScheduleData } from '../types/invitation'
 import { SchedulePicker } from '../components/SchedulePicker'
-import { isPastDate } from '../utils/date'
 import styles from './SchedulePage.module.css'
 
 interface SchedulePageProps {
@@ -12,9 +11,7 @@ interface SchedulePageProps {
 
 export function SchedulePage({ initialData, onContinue, onBack }: SchedulePageProps) {
   const [data, setData] = useState<ScheduleData>(initialData)
-
-  const hasValidDate = data.date !== null && !Number.isNaN(data.date.getTime()) && !isPastDate(data.date)
-  const isValid = hasValidDate && Boolean(data.time) && data.activities.length > 0
+  const isValid = Boolean(data.time) && data.activities.length > 0
 
   return (
     <div className={styles.page}>

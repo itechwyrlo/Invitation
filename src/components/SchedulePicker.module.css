@@ -8,15 +8,7 @@
   font-weight: 600;
   margin-bottom: 8px;
   color: var(--color-text);
-}
-
-.dateInput {
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 2px solid var(--color-primary);
-  font-size: 1rem;
-  box-sizing: border-box;
+  font-family: var(--font-heading);
 }
 
 .chips {
@@ -42,14 +34,8 @@
 
 .activityGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-}
-
-@media (max-width: 480px) {
-  .activityGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .textarea {
@@ -62,4 +48,10 @@
   font-family: inherit;
   box-sizing: border-box;
   resize: vertical;
+}
+
+@media (min-width: 481px) {
+  .activityGrid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
 }

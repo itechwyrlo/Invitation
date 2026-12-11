@@ -4,15 +4,14 @@ import { ReviewPage } from './ReviewPage'
 import type { ScheduleData } from '../types/invitation'
 
 const filled: ScheduleData = {
-  date: new Date(2026, 11, 20),
   time: '15:00',
   activities: ['jogging', 'coffee'],
   message: 'Bring snacks!',
 }
 
-test('renders the formatted date, time, activity labels, and message', () => {
+test('renders today, the time, activity labels, and message', () => {
   render(<ReviewPage data={filled} onConfirm={() => {}} onChangeSchedule={() => {}} />)
-  expect(screen.getByText('Sun, Dec 20')).toBeInTheDocument()
+  expect(screen.getByText('Today')).toBeInTheDocument()
   expect(screen.getByText('3:00 PM')).toBeInTheDocument()
   expect(screen.getByText(/jogging/i)).toBeInTheDocument()
   expect(screen.getByText(/coffee afterward/i)).toBeInTheDocument()

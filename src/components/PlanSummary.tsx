@@ -1,5 +1,5 @@
 import { ACTIVITIES, type ScheduleData } from '../types/invitation'
-import { formatDateDisplay, formatTimeDisplay } from '../utils/date'
+import { formatTimeDisplay } from '../utils/date'
 import styles from './PlanSummary.module.css'
 
 interface PlanSummaryProps {
@@ -10,11 +10,9 @@ export function PlanSummary({ data }: PlanSummaryProps) {
   return (
     <div className={styles.summary}>
       <h1>Here's our little plan! 🥰</h1>
-      {data.date && (
-        <p className={styles.row}>
-          <span>📅</span> <span>{formatDateDisplay(data.date)}</span>
-        </p>
-      )}
+      <p className={styles.row}>
+        <span>📅</span> <span>Today</span>
+      </p>
       {data.time && (
         <p className={styles.row}>
           <span>🕒</span> <span>{formatTimeDisplay(data.time)}</span>

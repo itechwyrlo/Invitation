@@ -22,3 +22,19 @@ test('clicking "YES" calls onAccept', async () => {
   await userEvent.click(screen.getByRole('button', { name: /yes! let's go/i }))
   expect(onAccept).toHaveBeenCalledTimes(1)
 })
+
+test('clicking "No" shows the decline screen without calling onAccept', async () => {
+  const onAccept = vi.fn()
+  render(<InvitationPage onAccept={onAccept} />)
+  await userEvent.click(screen.getByRole('button', { name: /^no/i }))
+  expect(screen.getByText(/aww, okay/i)).toBeInTheDocument()
+  expect(onAccept).not.toHaveBeenCalled()
+})
+
+test('the decline screen offers a way back to agreeing', async () => {
+  const onAccept = vi.fn()
+  render(<InvitationPage onAccept={onAccept} />)
+  await userEvent.click(screen.getByRole('button', { name: /^no/i }))
+  await userEvent.click(screen.getByRole('button', { name: /wait, let's go/i }))
+  expect(onAccept).toHaveBeenCalledTimes(1)
+})

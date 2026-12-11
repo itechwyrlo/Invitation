@@ -4,15 +4,14 @@ import { ConfirmationPage, buildShareText } from './ConfirmationPage'
 import type { ScheduleData } from '../types/invitation'
 
 const filled: ScheduleData = {
-  date: new Date(2026, 11, 20),
   time: '15:00',
   activities: ['jogging'],
   message: '',
 }
 
-test('buildShareText includes the formatted date, time, and activities', () => {
+test('buildShareText includes today, the time, and activities', () => {
   const text = buildShareText(filled)
-  expect(text).toContain('Sun, Dec 20')
+  expect(text).toContain('Today')
   expect(text).toContain('3:00 PM')
   expect(text).toContain('Jogging')
 })
@@ -52,7 +51,7 @@ test('copy button falls back without crashing when the Clipboard API is unavaila
   render(<ConfirmationPage data={filled} onRestart={() => {}} />)
   await userEvent.click(screen.getByRole('button', { name: /copy/i }))
   const fallback = await screen.findByTestId('copy-fallback')
-  expect(fallback.textContent).toContain('Sun, Dec 20')
+  expect(fallback.textContent).toContain('Today')
   expect(fallback.textContent).toContain('Jogging')
 })
 

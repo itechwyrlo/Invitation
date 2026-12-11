@@ -7,7 +7,7 @@ import { SchedulePage } from './pages/SchedulePage'
 import { ReviewPage } from './pages/ReviewPage'
 import { ConfirmationPage } from './pages/ConfirmationPage'
 
-const EMPTY_SCHEDULE: ScheduleData = { date: null, time: null, activities: [], message: '' }
+const EMPTY_SCHEDULE: ScheduleData = { time: null, activities: ['jogging'], message: '' }
 
 function App() {
   const [step, setStep] = useState<InvitationStep>('invite')

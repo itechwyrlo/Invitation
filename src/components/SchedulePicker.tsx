@@ -3,17 +3,9 @@ import { ActivityCard } from './ActivityCard'
 import styles from './SchedulePicker.module.css'
 
 const SUGGESTED_TIMES: { label: string; value: string }[] = [
-  { label: '9:00 AM', value: '09:00' },
-  { label: '3:00 PM', value: '15:00' },
+  { label: '5:00 PM', value: '17:00' },
   { label: '6:00 PM', value: '18:00' },
 ]
-
-function toLocalIsoDate(date: Date): string {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
 
 interface SchedulePickerProps {
   value: ScheduleData
@@ -21,8 +13,6 @@ interface SchedulePickerProps {
 }
 
 export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
-  const todayIso = toLocalIsoDate(new Date())
-
   function toggleActivity(id: ScheduleData['activities'][number]) {
     const activities = value.activities.includes(id)
       ? value.activities.filter((a) => a !== id)
@@ -33,28 +23,7 @@ export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
   return (
     <div>
       <div className={styles.section}>
-        <label className={styles.label} htmlFor="preferred-date">
-          Preferred date
-        </label>
-        <input
-          id="preferred-date"
-          type="date"
-          className={styles.dateInput}
-          min={todayIso}
-          value={value.date ? toLocalIsoDate(value.date) : ''}
-          onChange={(e) => {
-            if (!e.target.value) {
-              onChange({ ...value, date: null })
-              return
-            }
-            const [year, month, day] = e.target.value.split('-').map(Number)
-            onChange({ ...value, date: new Date(year, month - 1, day) })
-          }}
-        />
-      </div>
-
-      <div className={styles.section}>
-        <span className={styles.label}>Preferred time</span>
+        <span className={styles.label}>Today, what time? 🕒</span>
         <div className={styles.chips}>
           {SUGGESTED_TIMES.map((slot) => (
             <button
@@ -69,9 +38,8 @@ export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
           ))}
         </div>
       </div>
-
       <div className={styles.section}>
-        <span className={styles.label}>What should we do?</span>
+        <span className={styles.label}>Jogging it is! Want to add anything else? 😊</span>
         <div className={styles.activityGrid}>
           {ACTIVITIES.map((activity) => (
             <ActivityCard
@@ -83,7 +51,6 @@ export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
           ))}
         </div>
       </div>
-
       <div className={styles.section}>
         <label className={styles.label} htmlFor="extra-message">
           Anything else I should know? 😊

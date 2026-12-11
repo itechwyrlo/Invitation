@@ -8,6 +8,13 @@ const SUGGESTED_TIMES: { label: string; value: string }[] = [
   { label: '6:00 PM', value: '18:00' },
 ]
 
+function toLocalIsoDate(date: Date): string {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
 interface SchedulePickerProps {
   value: ScheduleData
   onChange: (data: ScheduleData) => void
@@ -34,7 +41,7 @@ export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
           type="date"
           className={styles.dateInput}
           min={todayIso}
-          value={value.date ? value.date.toISOString().slice(0, 10) : ''}
+          value={value.date ? toLocalIsoDate(value.date) : ''}
           onChange={(e) => {
             const [year, month, day] = e.target.value.split('-').map(Number)
             onChange({ ...value, date: new Date(year, month - 1, day) })

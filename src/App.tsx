@@ -1,5 +1,51 @@
+import { useState } from 'react'
+import type { InvitationStep, ScheduleData } from './types/invitation'
+import { FloatingHearts } from './components/FloatingHearts'
+import { ProgressIndicator } from './components/ProgressIndicator'
+import { InvitationPage } from './pages/InvitationPage'
+import { SchedulePage } from './pages/SchedulePage'
+import { ReviewPage } from './pages/ReviewPage'
+import { ConfirmationPage } from './pages/ConfirmationPage'
+
+const EMPTY_SCHEDULE: ScheduleData = { date: null, time: null, activities: [], message: '' }
+
 function App() {
-  return <div>AU Invitation</div>
+  const [step, setStep] = useState<InvitationStep>('invite')
+  const [scheduleData, setScheduleData] = useState<ScheduleData>(EMPTY_SCHEDULE)
+
+  return (
+    <>
+      <FloatingHearts />
+      {step !== 'invite' && <ProgressIndicator currentStep={step} />}
+      {step === 'invite' && <InvitationPage onAccept={() => setStep('schedule')} />}
+      {step === 'schedule' && (
+        <SchedulePage
+          initialData={scheduleData}
+          onContinue={(data) => {
+            setScheduleData(data)
+            setStep('review')
+          }}
+          onBack={() => setStep('invite')}
+        />
+      )}
+      {step === 'review' && (
+        <ReviewPage
+          data={scheduleData}
+          onConfirm={() => setStep('confirmation')}
+          onChangeSchedule={() => setStep('schedule')}
+        />
+      )}
+      {step === 'confirmation' && (
+        <ConfirmationPage
+          data={scheduleData}
+          onRestart={() => {
+            setStep('invite')
+            setScheduleData(EMPTY_SCHEDULE)
+          }}
+        />
+      )}
+    </>
+  )
 }
 
 export default App

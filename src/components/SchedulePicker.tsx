@@ -1,5 +1,6 @@
 import type { ScheduleData } from '../types/invitation'
 import joggingPhoto from '../assets/jogging.jpg'
+import peekGif from '../assets/peek.gif'
 import styles from './SchedulePicker.module.css'
 
 const SUGGESTED_TIMES: { label: string; value: string }[] = [
@@ -16,6 +17,11 @@ export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
   return (
     <div>
       <div className={styles.timeSection}>
+        <img
+          className={styles.peek}
+          src={peekGif}
+          alt="A happy mochi cat peeking, waiting for you to pick a time"
+        />
         <span className={styles.label}>Today, what time? 🕒</span>
         <div className={styles.chips}>
           {SUGGESTED_TIMES.map((slot) => (

@@ -8,7 +8,14 @@ export function BackgroundMusic() {
   const [muted, setMuted] = useState(false)
 
   useEffect(() => {
-    videoRef.current?.play()?.catch(() => {})
+    const video = videoRef.current
+    if (!video) return
+
+    video.play()?.catch(() => {
+      video.muted = true
+      setMuted(true)
+      video.play()?.catch(() => {})
+    })
   }, [])
 
   function toggleMute(event: React.MouseEvent) {
@@ -17,6 +24,7 @@ export function BackgroundMusic() {
     if (!video) return
     video.muted = !video.muted
     setMuted(video.muted)
+    video.play()?.catch(() => {})
   }
 
   return (

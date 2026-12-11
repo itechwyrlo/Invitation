@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import askingGif from '../assets/asking.gif'
 import declineGif from '../assets/decline.gif'
+import { unmuteBackgroundMusic } from './BackgroundMusic'
 import styles from './InvitationCard.module.css'
 
 interface InvitationCardProps {
@@ -10,6 +11,16 @@ interface InvitationCardProps {
 
 export function InvitationCard({ onAccept }: InvitationCardProps) {
   const [declined, setDeclined] = useState(false)
+
+  function handleAccept() {
+    unmuteBackgroundMusic()
+    onAccept()
+  }
+
+  function handleDecline() {
+    unmuteBackgroundMusic()
+    setDeclined(true)
+  }
 
   if (declined) {
     return (
@@ -55,13 +66,13 @@ export function InvitationCard({ onAccept }: InvitationCardProps) {
         I was thinking... maybe we could go jogging together later? 🏃
       </p>
       <div className={styles.actions}>
-        <button type="button" className={`${styles.button} ${styles.primary}`} onClick={onAccept}>
+        <button type="button" className={`${styles.button} ${styles.primary}`} onClick={handleAccept}>
           YES! Let's go! 💚
         </button>
         <button
           type="button"
           className={`${styles.button} ${styles.decline}`}
-          onClick={() => setDeclined(true)}
+          onClick={handleDecline}
         >
           No 🥺
         </button>

@@ -1,7 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
 import musicSrc from '../assets/Simpleng Tulad Mo - Daniel Padilla.mp4'
+import musicIndicatorGif from '../assets/music.gif'
 import styles from './BackgroundMusic.module.css'
+
+let activeVideo: HTMLVideoElement | null = null
+
+function setMutedAndNotify(video: HTMLVideoElement, value: boolean) {
+  video.muted = value
+  video.dispatchEvent(new Event('volumechange'))
+}
+
+export function unmuteBackgroundMusic() {
+  if (!activeVideo) return
+  setMutedAndNotify(activeVideo, false)
+  activeVideo.play()?.catch(() => {})
+}
 
 export function BackgroundMusic() {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -10,11 +24,16 @@ export function BackgroundMusic() {
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
+    activeVideo = video
+
+    function syncMuted() {
+      setMuted(video!.muted)
+    }
+    video.addEventListener('volumechange', syncMuted)
 
     function startPlaying() {
       video!.play()?.catch(() => {
-        video!.muted = true
-        setMuted(true)
+        setMutedAndNotify(video!, true)
         video!.play()?.catch(() => {})
       })
     }
@@ -23,7 +42,12 @@ export function BackgroundMusic() {
       startPlaying()
     } else {
       window.addEventListener('load', startPlaying)
-      return () => window.removeEventListener('load', startPlaying)
+    }
+
+    return () => {
+      video.removeEventListener('volumechange', syncMuted)
+      window.removeEventListener('load', startPlaying)
+      activeVideo = null
     }
   }, [])
 
@@ -31,8 +55,7 @@ export function BackgroundMusic() {
     event.stopPropagation()
     const video = videoRef.current
     if (!video) return
-    video.muted = !video.muted
-    setMuted(video.muted)
+    setMutedAndNotify(video, !video.muted)
     video.play()?.catch(() => {})
   }
 
@@ -47,14 +70,17 @@ export function BackgroundMusic() {
         loop
         playsInline
       />
-      <button
-        type="button"
-        className={styles.toggle}
-        onClick={toggleMute}
-        aria-label={muted ? 'Unmute music' : 'Mute music'}
-      >
-        {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-      </button>
+      <div className={styles.controls}>
+        {!muted && <img className={styles.indicator} src={musicIndicatorGif} alt="Music is playing" />}
+        <button
+          type="button"
+          className={styles.toggle}
+          onClick={toggleMute}
+          aria-label={muted ? 'Unmute music' : 'Mute music'}
+        >
+          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+        </button>
+      </div>
     </>
   )
 }

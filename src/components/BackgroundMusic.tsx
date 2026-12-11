@@ -78,22 +78,6 @@ export function BackgroundMusic() {
       }
       window.onYouTubeIframeAPIReady = createPlayer
     }
-
-    function unlockOnFirstInteraction() {
-      playerRef.current?.unMute()
-      playerRef.current?.playVideo()
-      setMuted(false)
-      window.removeEventListener('pointerdown', unlockOnFirstInteraction)
-      window.removeEventListener('keydown', unlockOnFirstInteraction)
-    }
-
-    window.addEventListener('pointerdown', unlockOnFirstInteraction)
-    window.addEventListener('keydown', unlockOnFirstInteraction)
-
-    return () => {
-      window.removeEventListener('pointerdown', unlockOnFirstInteraction)
-      window.removeEventListener('keydown', unlockOnFirstInteraction)
-    }
   }, [])
 
   function toggleMute(event: React.MouseEvent) {

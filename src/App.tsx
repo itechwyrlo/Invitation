@@ -25,7 +25,10 @@ function App() {
             setScheduleData(data)
             setStep('review')
           }}
-          onBack={() => setStep('invite')}
+          onBack={(data) => {
+            setScheduleData(data)
+            setStep('invite')
+          }}
         />
       )}
       {step === 'review' && (

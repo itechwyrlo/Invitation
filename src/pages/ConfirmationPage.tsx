@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ACTIVITIES, type ScheduleData } from '../types/invitation'
 import { formatDateDisplay, formatTimeDisplay } from '../utils/date'
 import { Confetti } from '../components/Confetti'
@@ -21,7 +22,25 @@ interface ConfirmationPageProps {
   onRestart: () => void
 }
 
+type CopyState = 'idle' | 'copied' | 'unavailable'
+
 export function ConfirmationPage({ data, onRestart }: ConfirmationPageProps) {
+  const [copyState, setCopyState] = useState<CopyState>('idle')
+  const shareText = buildShareText(data)
+
+  async function handleCopy() {
+    if (!navigator.clipboard) {
+      setCopyState('unavailable')
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(shareText)
+      setCopyState('copied')
+    } catch {
+      setCopyState('unavailable')
+    }
+  }
+
   return (
     <div className={styles.page}>
       <Confetti />
@@ -43,10 +62,17 @@ export function ConfirmationPage({ data, onRestart }: ConfirmationPageProps) {
           <button
             type="button"
             className={`${styles.button} ${styles.primary}`}
-            onClick={() => navigator.clipboard.writeText(buildShareText(data))}
+            onClick={handleCopy}
           >
-            Copy plan
+            {copyState === 'copied' ? 'Copied! ✅' : 'Copy plan'}
           </button>
+          {copyState === 'unavailable' && (
+            <p className={styles.fallback} data-testid="copy-fallback">
+              Couldn't copy automatically — here's the plan:
+              <br />
+              {shareText}
+            </p>
+          )}
           <button
             type="button"
             className={`${styles.button} ${styles.secondary}`}

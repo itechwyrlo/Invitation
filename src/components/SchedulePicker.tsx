@@ -21,7 +21,7 @@ interface SchedulePickerProps {
 }
 
 export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
-  const todayIso = new Date().toISOString().slice(0, 10)
+  const todayIso = toLocalIsoDate(new Date())
 
   function toggleActivity(id: ScheduleData['activities'][number]) {
     const activities = value.activities.includes(id)
@@ -43,6 +43,10 @@ export function SchedulePicker({ value, onChange }: SchedulePickerProps) {
           min={todayIso}
           value={value.date ? toLocalIsoDate(value.date) : ''}
           onChange={(e) => {
+            if (!e.target.value) {
+              onChange({ ...value, date: null })
+              return
+            }
             const [year, month, day] = e.target.value.split('-').map(Number)
             onChange({ ...value, date: new Date(year, month - 1, day) })
           }}

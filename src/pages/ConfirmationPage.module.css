@@ -67,14 +67,6 @@
   border: 2px solid var(--color-primary);
 }
 
-.fallback {
-  font-size: 0.85rem;
-  padding: 10px;
-  border-radius: 12px;
-  background: rgba(255, 213, 79, 0.2);
-  white-space: pre-line;
-}
-
 @media (min-width: 481px) {
   .page {
     padding: 24px;

@@ -40,7 +40,6 @@ function App() {
       )}
       {step === 'confirmation' && (
         <ConfirmationPage
-          data={scheduleData}
           onRestart={() => {
             setStep('invite')
             setScheduleData(EMPTY_SCHEDULE)

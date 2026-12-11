@@ -1,0 +1,59 @@
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.card {
+  max-width: 440px;
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 20px 40px rgba(217, 76, 134, 0.18);
+  text-align: center;
+}
+
+.message {
+  margin-bottom: 20px;
+  opacity: 0.85;
+}
+
+.video {
+  width: 100%;
+  max-width: 220px;
+  border-radius: 20px;
+  margin: 0 auto 20px;
+  display: block;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-primary-deep);
+  border: 2px solid var(--color-primary);
+}
